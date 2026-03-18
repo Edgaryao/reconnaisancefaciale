@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reconnaissance Faciale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>RECONNAISSANCE FACIALE</h1>
+    <p>Enregistre ton visage · Reconnais les individus</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Onglets -->
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('enregistrer', event)">Enregistrer</button>
+      <button class="tab" onclick="showTab('reconnaitre', event)">Reconnaître</button>
+      <button class="tab" onclick="showTab('liste', event)">Personnes</button>
+    </div>
+
+    <!-- TAB 1 : Enregistrement -->
+    <div id="tab-enregistrer" class="tab-content active">
+      <div class="card">
+        <h2>Enregistrer un visage</h2>
+        <p class="hint">Entre ton prénom, clique sur "Enregistrer", place-toi face à la caméra. Dès que ton visage est détecté, il est enregistré automatiquement.</p>
+
+        <div class="form-row">
+          <input type="text" id="input-nom" placeholder="Entre ton prénom...">
+          <button id="btn-enregistrer" class="btn-primary">Enregistrer</button>
+        </div>
+
+        <!-- Zone caméra (cachée au départ) -->
+        <div id="section-reg" class="hidden">
+          <div class="video-wrap">
+            <video id="video-reg" autoplay playsinline muted></video>
+            <canvas id="overlay-reg"></canvas>
+          </div>
+        </div>
+
+        <p id="status-reg" class="status">Entre ton prénom pour commencer.</p>
+      </div>
+    </div>
+
+    <!-- TAB 2 : Reconnaissance -->
+    <div id="tab-reconnaitre" class="tab-content">
+      <div class="card">
+        <h2>Reconnaître un visage</h2>
+        <p class="hint">Clique sur "Reconnaître", place-toi devant la caméra. Ton nom s'affiche automatiquement.</p>
+
+        <div class="form-row">
+          <button id="btn-reconnaitre" class="btn-primary">Reconnaître</button>
+          <button id="btn-stop-rec" class="btn-danger" disabled>Arrêter</button>
+        </div>
+
+        <div id="section-rec" class="hidden">
+          <div class="video-wrap">
+            <video id="video-rec" autoplay playsinline muted></video>
+            <canvas id="overlay-rec"></canvas>
+          </div>
+        </div>
+
+        <p id="status-rec" class="status">Clique sur "Reconnaître" pour commencer.</p>
+
+        <div id="result-box" class="result-box hidden">
+          <div id="result-swatch" class="result-swatch"></div>
+          <div class="result-info">
+            <span class="result-label">Personne identifiée</span>
+            <span id="result-name" class="result-name">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3 : Liste -->
+    <div id="tab-liste" class="tab-content">
+      <div class="card">
+        <h2>Personnes enregistrées</h2>
+        <div id="liste-container">
+          <p class="status">Aucune personne enregistrée.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <canvas id="hidden-canvas" style="display:none;"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
